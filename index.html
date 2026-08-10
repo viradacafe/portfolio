@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virada no Café, Software House Social</title>
+<meta name="description" content="Virada no Café é uma Software House Social pernambucana. Desenvolvemos sites, plataformas, MVPs e soluções SaaS que unem excelência técnica e impacto social.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+
+<meta property="og:title" content="Virada no Café, Tecnologia que transforma negócios e cria oportunidades">
+<meta property="og:description" content="Software House Social pernambucana. Sites, plataformas, MVPs e SaaS com propósito.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --cream:#FBF5EA;
+    --cream-2:#F4EBDA;
+    --ink:#20160E;
+    --ink-soft:#4A3B2E;
+    --orange:#F0781C;
+    --orange-2:#FF9130;
+    --amber:#F4A93E;
+    --bordeaux:#6E2A2E;
+    --line:#E7D9BE;
+    --white:#FFFFFF;
+
+    --display:'Baloo 2', system-ui, sans-serif;
+    --body:'Inter', system-ui, sans-serif;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+
+    --container: 1160px;
+    --radius: 18px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--container); margin:0 auto; padding:0 24px;}
+  section{position:relative; padding:96px 0;}
+  h1,h2,h3,h4{font-family:var(--display); font-weight:700; line-height:1.12; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--orange); font-weight:600; display:inline-flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .eyebrow::before{content:''; width:18px; height:2px; background:var(--orange); display:inline-block; border-radius:2px;}
+  h2.section-title{font-size:clamp(30px,4vw,44px); color:var(--ink); margin-bottom:14px;}
+  p.section-lead{font-size:17.5px; color:var(--ink-soft); max-width:640px;}
+  :focus-visible{outline:3px solid var(--orange); outline-offset:3px; border-radius:4px;}
+
+  /* dotted grid + circuit motifs, echoing the memorial's visual language */
+  .dots{
+    position:absolute; width:96px; height:96px;
+    background-image:radial-gradient(var(--orange) 1.6px, transparent 1.6px);
+    background-size:14px 14px; opacity:.35; pointer-events:none;
+  }
+  .circuit-corner{position:absolute; width:180px; height:180px; opacity:.5; pointer-events:none;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(251,245,234,.86); backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent; transition:border-color .3s, box-shadow .3s;
+  }
+  header.scrolled{border-color:var(--line); box-shadow:0 4px 24px rgba(32,22,14,.06);}
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; padding-top:14px; padding-bottom:14px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:19px; color:var(--ink);}
+  .brand img{height:38px; width:auto;}
+  .nav-links{display:flex; align-items:center; gap:30px;}
+  .nav-links a{font-size:14.5px; font-weight:600; color:var(--ink-soft); transition:color .2s; position:relative;}
+  .nav-links a:hover{color:var(--orange);}
+  .nav-links a.nav-cta, .nav-links a.nav-cta:hover{color:var(--cream);}
+  .nav-cta{
+    background:var(--ink); color:var(--cream); padding:10px 20px; border-radius:100px;
+    font-weight:700; font-size:14px; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .18s ease, background .2s;
+  }
+  .nav-cta:hover{background:var(--orange); transform:translateY(-1px);}
+  .burger{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+  .burger span{width:24px; height:2.5px; background:var(--ink); border-radius:2px; transition:.25s;}
+  .mobile-panel{
+    display:none; position:fixed; inset:0; background:var(--cream); z-index:99;
+    padding:100px 28px 40px; flex-direction:column; gap:6px;
+  }
+  .mobile-panel.open{display:flex;}
+  .mobile-panel a.mobile-link{font-family:var(--display); font-size:24px; font-weight:600; padding:14px 0; border-bottom:1px solid var(--line); color:var(--ink); display:block;}
+  .mobile-cta{
+    margin-top:22px; display:flex; align-items:center; justify-content:center;
+    background:var(--orange); color:var(--white) !important; font-family:var(--body);
+    font-weight:700; font-size:16px; padding:16px 26px; border-radius:100px; border:none;
+    box-shadow:0 10px 24px -8px rgba(240,120,28,.55);
+  }
+
+  /* ---------- HERO ---------- */
+  #inicio{
+    padding-top:168px; padding-bottom:90px; overflow:hidden;
+    background:
+      radial-gradient(700px 420px at 82% -8%, #FCE3C4 0%, transparent 60%),
+      var(--cream);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center;}
+  .hero-copy h1{font-size:clamp(36px,5.2vw,60px); color:var(--ink);}
+  .hero-copy h1 .accent{color:var(--orange); position:relative; display:inline-block;}
+  .hero-copy p{font-size:18.5px; color:var(--ink-soft); max-width:520px; margin:22px 0 34px;}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:14px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:15px;
+    padding:15px 26px; border-radius:100px; transition:transform .18s ease, box-shadow .2s, background .2s;
+    cursor:pointer; border:none; font-family:var(--body);
+  }
+  .btn-primary{background:var(--orange); color:var(--white); box-shadow:0 10px 24px -8px rgba(240,120,28,.55);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 28px -8px rgba(240,120,28,.65);}
+  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:var(--cream);}
+  .hero-strip{display:flex; gap:28px; margin-top:52px; flex-wrap:wrap;}
+  .hero-strip div{font-family:var(--mono);}
+  .hero-strip strong{display:block; font-size:26px; color:var(--ink); font-family:var(--display);}
+  .hero-strip span{font-size:12px; color:var(--ink-soft); letter-spacing:.03em;}
+
+  .hero-art{position:relative; display:flex; align-items:center; justify-content:center;}
+  .cup-wrap{position:relative; width:100%; max-width:400px;}
+  .cup-wrap svg{width:100%; height:auto; overflow:visible;}
+  .steam-path{stroke:var(--orange); stroke-width:5; fill:none; stroke-linecap:round; opacity:.85;}
+  .node{fill:var(--orange);}
+  .node.sm{fill:var(--amber);}
+  .pulse-line{stroke-dasharray:6 8; animation:dash 3.2s linear infinite;}
+  @keyframes dash{to{stroke-dashoffset:-140;}}
+  @keyframes floatUp{
+    0%{transform:translateY(0); opacity:.9;}
+    50%{transform:translateY(-6px); opacity:1;}
+    100%{transform:translateY(0); opacity:.9;}
+  }
+  .float-node{animation:floatUp 3.6s ease-in-out infinite;}
+
+  /* ---------- REVEAL ----------
+     Visible by default (progressive enhancement). JS adds .pending only if it can
+     guarantee it will also remove it, so content never gets stuck hidden. */
+  .reveal{opacity:1; transform:none; transition:opacity .7s ease, transform .7s ease;}
+  .reveal.pending{opacity:0; transform:translateY(26px);}
+
+  /* ---------- QUEM SOMOS ---------- */
+  #quem-somos{background:var(--white);}
+  .qs-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:60px; align-items:start;}
+  .qs-grid p{color:var(--ink-soft); font-size:16px; margin-bottom:16px;}
+  .qs-grid p strong{color:var(--ink);}
+  .timeline{border-left:2px solid var(--line); padding-left:26px; display:flex; flex-direction:column; gap:28px;}
+  .timeline .t-item{position:relative;}
+  .timeline .t-item::before{
+    content:''; position:absolute; left:-32px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--orange); box-shadow:0 0 0 4px #FDE6CB;
+  }
+  .timeline .t-year{font-family:var(--mono); color:var(--orange); font-size:13px; font-weight:600;}
+  .timeline .t-title{font-family:var(--display); font-size:18px; margin:4px 0 4px;}
+  .timeline .t-desc{font-size:14.5px; color:var(--ink-soft);}
+  .pillar-card{
+    background:var(--cream); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; margin-top:24px;
+  }
+  .pillar-card h4{font-size:15px; color:var(--ink); margin-bottom:6px;}
+  .pillar-card p{font-size:14px; color:var(--ink-soft); margin:0;}
+  .pillar-card-leader{display:flex; align-items:flex-start; gap:18px;}
+  .leader-photo{flex-shrink:0; width:84px; height:84px; border-radius:50%; overflow:hidden; border:2px solid var(--orange); display:block;}
+  .leader-photo img{width:100%; height:100%; object-fit:cover; object-position:top center;}
+  .leader-copy{flex:1;}
+  .leader-link{color:var(--orange); font-weight:700; text-decoration:underline; text-underline-offset:2px;}
+  @media (max-width:460px){ .pillar-card-leader{flex-direction:column; align-items:flex-start;} }
+
+  /* ---------- SOLUÇÕES ---------- */
+  #solucoes{background:var(--cream-2);}
+  .cap-row{display:flex; flex-wrap:wrap; gap:10px; margin:30px 0 46px;}
+  .cap-chip{
+    font-family:var(--mono); font-size:13px; background:var(--white); border:1px solid var(--line);
+    padding:9px 16px; border-radius:100px; color:var(--ink-soft);
+  }
+  .price-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .price-card{
+    background:var(--white); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 22px; transition:transform .22s ease, box-shadow .22s ease, border-color .22s;
+    display:flex; flex-direction:column;
+  }
+  .price-card:hover{transform:translateY(-5px); box-shadow:0 18px 34px -14px rgba(32,22,14,.18); border-color:var(--orange);}
+  .price-card .p-name{font-family:var(--display); font-size:17px; margin-bottom:8px;}
+  .price-card .p-desc{font-size:13.5px; color:var(--ink-soft); flex-grow:1; margin-bottom:16px;}
+  .price-card .p-price{font-family:var(--mono); font-size:13px; color:var(--orange); font-weight:600; border-top:1px dashed var(--line); padding-top:14px;}
+  .price-card .p-price small{display:block; color:var(--ink-soft); font-weight:400; font-size:11.5px; margin-top:2px;}
+
+  /* ---------- COMO TRABALHAMOS ---------- */
+  #processo{background:var(--white); overflow:hidden;}
+  .process-rail{display:grid; grid-template-columns:repeat(5,1fr); gap:0; margin-top:56px; position:relative;}
+  .process-rail::before{
+    content:''; position:absolute; top:27px; left:6%; right:6%; height:2px;
+    background:repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px);
+  }
+  .p-step{padding:0 14px; position:relative; text-align:left;}
+  .p-num{
+    width:54px; height:54px; border-radius:50%; background:var(--white); border:2.5px solid var(--orange);
+    color:var(--orange); font-family:var(--mono); font-weight:700; font-size:18px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:20px; position:relative; z-index:2;
+  }
+  .p-step h4{font-family:var(--display); font-size:17px; margin-bottom:8px;}
+  .p-step p{font-size:13.5px; color:var(--ink-soft);}
+  .modality-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:60px; justify-content:center;}
+  .modality{
+    border:1px solid var(--line); border-radius:100px; padding:9px 18px 9px 14px;
+    display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--ink-soft);
+  }
+  .modality b{color:var(--orange); font-family:var(--mono); font-size:11px;}
+
+  /* ---------- PROJETOS ---------- */
+  #projetos{background:var(--cream-2);}
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:44px;}
+  .proj-card{
+    background:var(--white); border-radius:var(--radius); overflow:hidden; border:1px solid var(--line);
+    transition:transform .22s ease, box-shadow .22s ease; display:flex; flex-direction:column;
+  }
+  .proj-card:hover{transform:translateY(-6px); box-shadow:0 20px 36px -16px rgba(32,22,14,.2);}
+  .proj-top{padding:26px 24px 20px; color:var(--white); position:relative; min-height:118px;}
+  .proj-top .proj-tag{font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; opacity:.85;}
+  .proj-top h3{font-size:21px; margin-top:8px;}
+  .proj-body{padding:20px 24px 26px; flex-grow:1; display:flex; flex-direction:column;}
+  .proj-body p{font-size:14px; color:var(--ink-soft); flex-grow:1;}
+  .proj-body .proj-meta{
+    margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);
+    font-family:var(--mono); font-size:11.5px; color:var(--orange); font-weight:600;
+  }
+  .t1{background:linear-gradient(135deg,#5B2A78,#7A3FA0);}
+  .t2{background:linear-gradient(135deg,#1F7A4C,#2C9E63);}
+  .t3{background:linear-gradient(135deg,#D9540E,#F0781C);}
+  .t4{background:linear-gradient(135deg,#1F6B4A,#2E8F63);}
+  .t5{background:linear-gradient(135deg,#B8286E,#E0428F);}
+  .t6{background:linear-gradient(135deg,#1D5C8A,#2E86C1);}
+
+  /* ---------- IMPACTO ---------- */
+  #impacto{background:var(--ink); color:var(--cream); overflow:hidden;}
+  #impacto h2.section-title{color:var(--cream);}
+  #impacto p.section-lead{color:#D9CBB8;}
+  #impacto .eyebrow{color:var(--amber);}
+  #impacto .eyebrow::before{background:var(--amber);}
+  .stat-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:rgba(255,255,255,.1); margin-top:52px; border-radius:var(--radius); overflow:hidden; max-width:640px;}
+  .stat{background:#2A1F15; padding:30px 20px; text-align:left;}
+  .stat .stat-num{font-family:var(--display); font-size:38px; color:var(--orange-2); line-height:1;}
+  .stat .stat-label{font-size:12.5px; color:#C8B8A2; margin-top:10px; line-height:1.4;}
+  .stat-with-img{padding:26px 24px 30px;}
+  .stat-img{width:64px; height:64px; margin-bottom:16px;}
+  .stat-img svg{width:100%; height:100%;}
+  .stat-with-photo{padding:0 0 30px; overflow:hidden;}
+  .stat-photo{width:100%; height:150px; margin-bottom:18px;}
+  .stat-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .stat-with-photo .stat-num, .stat-with-photo .stat-label{padding:0 24px;}
+  .impact-pillars{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:36px;}
+  .impact-pillars div{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); padding:22px;}
+  .impact-pillars h4{font-size:15px; margin-bottom:8px; color:var(--amber);}
+  .impact-pillars p{font-size:13px; color:#C8B8A2;}
+
+  /* ---------- RECONHECIMENTOS ---------- */
+  #reconhecimentos{background:var(--white);}
+  .rec-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:44px;}
+  .rec-card{display:block; border:1px solid var(--line); border-radius:var(--radius); padding:24px 20px; background:var(--cream); transition:transform .2s ease, box-shadow .2s ease, border-color .2s;}
+  .rec-card .rec-icon{font-size:24px; margin-bottom:14px;}
+  .rec-card h4{font-family:var(--display); font-size:15.5px; margin-bottom:8px;}
+  .rec-card p{font-size:13px; color:var(--ink-soft);}
+  a.rec-card:hover{transform:translateY(-4px); box-shadow:0 16px 30px -14px rgba(32,22,14,.18); border-color:var(--orange);}
+  .partners-row{
+    margin-top:56px; padding-top:36px; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;
+  }
+  .partners-row .p-label{font-family:var(--mono); font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; white-space:nowrap;}
+  .partner-logos{display:flex; flex-wrap:wrap; gap:10px;}
+  .partner-chip{
+    font-family:var(--display); font-weight:600; font-size:13.5px; color:var(--ink-soft);
+    border:1px solid var(--line); padding:9px 16px; border-radius:8px; background:var(--white);
+  }
+
+  /* ---------- CONTATO ---------- */
+  #contato{
+    background:linear-gradient(160deg, var(--bordeaux) 0%, #4E1E22 100%); color:var(--cream); overflow:hidden; position:relative;
+  }
+  #contato .eyebrow{color:var(--amber);}
+  #contato .eyebrow::before{background:var(--amber);}
+  #contato h2.section-title{color:var(--white);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; margin-top:20px;}
+  .contact-copy p{color:#EAD9CE; font-size:17px; max-width:480px;}
+  .contact-actions{display:flex; flex-direction:column; gap:14px; margin-top:30px;}
+  .contact-card{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:16px;
+    padding:20px 22px; display:flex; align-items:center; gap:16px; transition:background .2s, transform .2s;
+  }
+  .contact-card:hover{background:rgba(255,255,255,.12); transform:translateX(4px);}
+  .contact-card .c-ic{
+    width:44px; height:44px; border-radius:50%; background:var(--orange); display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; font-size:19px;
+  }
+  .contact-card .c-title{font-weight:700; font-size:15px;}
+  .contact-card .c-sub{font-size:12.5px; color:#D9C4B8;}
+  .contact-form{background:var(--cream); border-radius:var(--radius); padding:32px; color:var(--ink);}
+  .contact-form h3{font-family:var(--display); font-size:19px; margin-bottom:6px;}
+  .contact-form p{font-size:13.5px; color:var(--ink-soft); margin-bottom:22px;}
+  .form-row{margin-bottom:14px;}
+  .form-row label{display:block; font-size:12.5px; font-weight:600; margin-bottom:6px; color:var(--ink-soft);}
+  .form-row input, .form-row select, .form-row textarea{
+    width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px; font-family:var(--body);
+    font-size:14px; background:var(--white); color:var(--ink);
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus{border-color:var(--orange); outline:none;}
+  .form-note{font-size:11.5px; color:var(--ink-soft); margin-top:6px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#160F09; color:#B8A891; padding:56px 0 28px;}
+  .foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px;}
+  .foot-brand{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .foot-brand img{height:36px;}
+  .foot-brand span{font-family:var(--display); font-weight:700; font-size:17px; color:var(--cream);}
+  footer p{font-size:13px; line-height:1.7;}
+  footer h5{font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:14px;}
+  footer ul li{margin-bottom:9px;}
+  footer ul a{font-size:13.5px; transition:color .2s;}
+  footer ul a:hover{color:var(--orange-2);}
+  .foot-bottom{
+    margin-top:48px; padding-top:22px; border-top:1px solid rgba(255,255,255,.08);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:12px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr; text-align:left;}
+    .hero-art{order:-1; max-width:280px; margin:0 auto 10px;}
+    .qs-grid{grid-template-columns:1fr;}
+    .price-grid{grid-template-columns:repeat(2,1fr);}
+    .process-rail{grid-template-columns:repeat(2,1fr); gap:36px 20px;}
+    .process-rail::before{display:none;}
+    .proj-grid{grid-template-columns:repeat(2,1fr);}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .impact-pillars{grid-template-columns:repeat(2,1fr);}
+    .rec-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .burger{display:flex;}
+  }
+  @media (max-width:600px){
+    section{padding:64px 0;}
+    .price-grid{grid-template-columns:1fr;}
+    .process-rail{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .impact-pillars{grid-template-columns:1fr;}
+    .rec-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .hero-strip{gap:20px;}
+    .partners-row{flex-direction:column; align-items:flex-start;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* WhatsApp float button */
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:90; background:#25D366; color:#fff;
+    width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px -6px rgba(37,211,102,.6); font-size:26px; transition:transform .2s;
+  }
+  .wa-float:hover{transform:scale(1.08);}
+</style>
+</head>
+<body>
+
+<a href="#inicio" class="sr-only" style="position:absolute; left:-9999px;">Pular para o conteúdo</a>
+
+<header id="header">
+  <nav class="wrap">
+    <a href="#inicio" class="brand">
+      <img src="assets/logo-virada-transparent.png" alt="Virada no Café">
+    </a>
+    <div class="nav-links">
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#reconhecimentos">Reconhecimentos</a>
+      <a href="#contato" class="nav-cta">Fale com a gente</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#quem-somos" class="mobile-link">Quem somos</a>
+  <a href="#solucoes" class="mobile-link">Soluções</a>
+  <a href="#processo" class="mobile-link">Como trabalhamos</a>
+  <a href="#projetos" class="mobile-link">Projetos</a>
+  <a href="#impacto" class="mobile-link">Impacto</a>
+  <a href="#reconhecimentos" class="mobile-link">Reconhecimentos</a>
+  <a href="#contato" class="mobile-cta">Fale com a gente</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section id="inicio">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal in">
+      <span class="eyebrow">Software House Social</span>
+      <h1>Tecnologia que transforma negócios e cria <span class="accent">oportunidades</span></h1>
+      <p>Desenvolvemos soluções digitais para empresas, instituições e iniciativas que desejam inovar, melhorar processos e gerar impacto positivo, unindo excelência técnica a um propósito real.</p>
+      <div class="hero-ctas">
+        <a href="#projetos" class="btn btn-primary">Conheça nossos projetos</a>
+        <a href="#contato" class="btn btn-ghost">Fale com a gente</a>
+      </div>
+    </div>
+
+    <div class="hero-art reveal in">
+      <div class="cup-wrap">
+        <!-- signature element: café que vira circuito -->
+        <svg viewBox="0 0 400 460" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Xícara de café com vapor se transformando em circuito, símbolo da Virada no Café">
+          <!-- steam curls rising from the cup -->
+          <path class="steam-path" d="M130 128 C 112 100, 148 82, 136 54" opacity=".55"/>
+          <path class="steam-path" d="M168 132 C 150 104, 190 88, 176 58" opacity=".7"/>
+          <path class="steam-path pulse-line" d="M206 134 C 186 106, 228 92, 214 62 C 206 46, 236 30, 254 18"/>
+          <!-- steam resolves into circuit nodes: café vira tech -->
+          <g class="float-node">
+            <line x1="254" y1="18" x2="290" y2="2" stroke="var(--orange)" stroke-width="3"/>
+            <line x1="254" y1="18" x2="290" y2="42" stroke="var(--orange)" stroke-width="3"/>
+            <circle class="node" cx="254" cy="18" r="7"/>
+            <circle class="node sm" cx="290" cy="2" r="5"/>
+            <circle class="node sm" cx="290" cy="42" r="5"/>
+          </g>
+          <!-- cup handle as circuit trace, echoing the real logo -->
+          <path d="M330 210 C 372 210, 372 270, 330 272" stroke="var(--orange)" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <circle class="node" cx="330" cy="208" r="9"/>
+          <circle class="node sm" cx="360" cy="224" r="6"/>
+          <circle class="node sm" cx="360" cy="258" r="6"/>
+          <!-- cup body -->
+          <path d="M60 160 H320 C320 260, 260 340, 190 340 C120 340, 60 260, 60 160 Z"
+                fill="none" stroke="var(--ink)" stroke-width="9" stroke-linejoin="round"/>
+          <path d="M75 165 C 130 188, 250 188, 305 165" stroke="var(--ink)" stroke-width="5" fill="none" opacity=".5"/>
+          <rect x="40" y="350" width="300" height="16" rx="8" fill="var(--ink)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUEM SOMOS ================= -->
+<section id="quem-somos">
+  <div class="wrap">
+    <span class="eyebrow reveal">Quem somos</span>
+    <h2 class="section-title reveal">Uma Software House Social, do jeito Virada.</h2>
+    <p class="section-lead reveal">Transformamos tecnologia em oportunidade, para quem contrata e para quem desenvolve.</p>
+
+    <div class="qs-grid" style="margin-top:48px;">
+      <div class="reveal">
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-year">2023</div>
+            <div class="t-title">Nasce o Café &amp; Tech</div>
+            <div class="t-desc">Iniciativa de Tereza Oliveira para democratizar o acesso à tecnologia por meio de formação prática e projetos reais.</div>
+          </div>
+          <div class="t-item">
+            <div class="t-year">2025</div>
+            <div class="t-title">Reposicionamento para Virada no Café</div>
+            <div class="t-desc">Mesmo CNPJ, mesma liderança e propósito, agora como empresa pernambucana de base tecnológica, atuando como Software House Social.</div>
+          </div>
+          <div class="t-item">
+            <div class="t-year">Hoje</div>
+            <div class="t-title">Plataformas, MVPs e SaaS com impacto</div>
+            <div class="t-desc">Atendemos organizações públicas, privadas e do terceiro setor com metodologias ágeis e engenharia de software.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p><strong>A Virada no Café</strong> é uma empresa pernambucana de base tecnológica, constituída como Microempreendedora Individual, que desenvolve soluções digitais para organizações públicas, privadas e do terceiro setor.</p>
+        <p>Nosso diferencial está na integração entre <strong>excelência técnica e impacto social</strong>. Cada projeto que desenvolvemos gera inovação para o cliente e, ao mesmo tempo, fortalece a formação prática de profissionais por meio de squads multidisciplinares supervisionadas por especialistas.</p>
+        <p>É esse o conceito por trás do nosso modelo próprio, o <strong>Software House Social</strong>: desenvolvimento de software, gestão ágil de projetos e formação de talentos em um único processo produtivo.</p>
+
+        <div class="pillar-card pillar-card-leader">
+          <a href="https://www.linkedin.com/in/tereza-oliveira?originalSubdomain=br" target="_blank" rel="noopener" class="leader-photo">
+            <img src="assets/tereza-oliveira.jpg" alt="Tereza Oliveira, fundadora da Virada no Café">
+          </a>
+          <div class="leader-copy">
+            <h4>🎯 Liderança e propósito</h4>
+            <p>Fundada e liderada por <a href="https://www.linkedin.com/in/tereza-oliveira?originalSubdomain=br" target="_blank" rel="noopener" class="leader-link">Tereza Oliveira</a>, com um olhar de equidade social aplicado à tecnologia: mais oportunidade, mais diversidade, mais inclusão produtiva em cada entrega.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOLUÇÕES ================= -->
+<section id="solucoes">
+  <div class="wrap">
+    <span class="eyebrow reveal">Soluções</span>
+    <h2 class="section-title reveal">O que desenvolvemos para o seu negócio</h2>
+    <p class="section-lead reveal">Da vitrine digital ao sistema sob medida, sempre com arquitetura pensada para crescer.</p>
+
+    <div class="cap-row reveal">
+      <span class="cap-chip">Sistemas e plataformas web</span>
+      <span class="cap-chip">MVPs e produtos digitais</span>
+      <span class="cap-chip">Soluções SaaS</span>
+      <span class="cap-chip">Dashboards e análise de dados</span>
+      <span class="cap-chip">Automação e Inteligência Artificial</span>
+      <span class="cap-chip">Consultoria em transformação digital</span>
+    </div>
+
+    <div class="price-grid reveal">
+      <div class="price-card">
+        <div class="p-name">Landing page</div>
+        <div class="p-desc">Página única, objetiva, feita para converter visita em contato.</div>
+        <div class="p-price">A partir de R$ 3.500<small>Com design exclusivo: R$ 7.000</small></div>
+      </div>
+      <div class="price-card">
+        <div class="p-name">Site institucional / portfólio</div>
+        <div class="p-desc">Presença digital completa para apresentar sua empresa e seus serviços.</div>
+        <div class="p-price">A partir de R$ 5.000<small>Com design exclusivo: R$ 8.000</small></div>
+      </div>
+      <div class="price-card">
+        <div class="p-name">Loja virtual (e-commerce)</div>
+        <div class="p-desc">Estrutura completa de vendas online, do catálogo ao checkout.</div>
+        <div class="p-price">A partir de R$ 15.000</div>
+      </div>
+      <div class="price-card">
+        <div class="p-name">Micro SaaS / MVP</div>
+        <div class="p-desc">Validação rápida de produto digital, pronta para testar com usuários reais.</div>
+        <div class="p-price">A partir de R$ 10.000</div>
+      </div>
+      <div class="price-card">
+        <div class="p-name">Plataforma SaaS</div>
+        <div class="p-desc">Produto escalável, com arquitetura multiusuário e recorrência.</div>
+        <div class="p-price">Sob consulta</div>
+      </div>
+      <div class="price-card">
+        <div class="p-name">Portais e plataformas com gestão ADM</div>
+        <div class="p-desc">Sistemas com área administrativa completa para gerenciar operações e conteúdo.</div>
+        <div class="p-price">Sob consulta</div>
+      </div>
+      <div class="price-card">
+        <div class="p-name">Software de gestão (ERP)</div>
+        <div class="p-desc">Sistemas sob medida para organizar processos internos e dados estratégicos.</div>
+        <div class="p-price">Sob consulta</div>
+      </div>
+      <div class="price-card">
+        <div class="p-name">Aplicativo móvel</div>
+        <div class="p-desc">Apps para iOS e Android alinhados à jornada do seu usuário.</div>
+        <div class="p-price">Sob consulta</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO TRABALHAMOS ================= -->
+<section id="processo">
+  <div class="wrap">
+    <span class="eyebrow reveal">Como trabalhamos</span>
+    <h2 class="section-title reveal">Framework Acelera Café</h2>
+    <p class="section-lead reveal">Metodologia própria que padroniza as etapas de desenvolvimento, reduz riscos e garante governança nas entregas.</p>
+
+    <div class="process-rail reveal">
+      <div class="p-step">
+        <div class="p-num">01</div>
+        <h4>Diagnóstico</h4>
+        <p>Entendimento do negócio, do público e do problema a resolver.</p>
+      </div>
+      <div class="p-step">
+        <div class="p-num">02</div>
+        <h4>Planejamento</h4>
+        <p>Arquitetura da solução, escopo e definição da squad responsável.</p>
+      </div>
+      <div class="p-step">
+        <div class="p-num">03</div>
+        <h4>Desenvolvimento</h4>
+        <p>Construção ágil, com ciclos curtos e acompanhamento técnico constante.</p>
+      </div>
+      <div class="p-step">
+        <div class="p-num">04</div>
+        <h4>Testes</h4>
+        <p>Validação de qualidade, usabilidade e performance antes da entrega.</p>
+      </div>
+      <div class="p-step">
+        <div class="p-num">05</div>
+        <h4>Entrega e acompanhamento</h4>
+        <p>Implantação da solução com suporte contínuo para evolução futura.</p>
+      </div>
+    </div>
+
+    <div class="modality-row reveal">
+      <div class="modality"><b>PREMIUM</b> Desenvolvimento completo sob medida</div>
+      <div class="modality"><b>EXPRESS</b> Projetos de menor escopo, rápida entrega</div>
+      <div class="modality"><b>SOCIAL</b> Soluções para organizações de impacto</div>
+      <div class="modality"><b>LICENCIADO</b> Metodologia transferida a parceiros</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJETOS ================= -->
+<section id="projetos">
+  <div class="wrap">
+    <span class="eyebrow reveal">Projetos</span>
+    <h2 class="section-title reveal">Cases que mostram como pensamos</h2>
+    <p class="section-lead reveal">Cada projeto combina tecnologia, gestão e propósito, para diferentes segmentos e desafios.</p>
+
+    <div class="proj-grid">
+      <a class="proj-card reveal" href="https://www.daniellelins.com.br/post/lan%C3%A7amento-da-nova-vers%C3%A3o-da-plataforma-viverde-casa-revolu%C3%A7%C3%A3o-na-constru%C3%A7%C3%A3o-civil" target="_blank" rel="noopener">
+        <div class="proj-top t4">
+          <div class="proj-tag">Plataforma institucional · 2023</div>
+          <h3>Viverde Casa</h3>
+        </div>
+        <div class="proj-body">
+          <p>Site institucional para construtech, fortalecendo presença digital e relacionamento com clientes. Um dos primeiros cases web da empresa.</p>
+          <div class="proj-meta">Construção civil ↗</div>
+        </div>
+      </a>
+      <a class="proj-card reveal" href="https://www.folhape.com.br/colunistas/tv-aurora/tech-divas-traz-oportunidades-para-mulheres-na-tecnologia-e-inovacao/44519/" target="_blank" rel="noopener">
+        <div class="proj-top t5">
+          <div class="proj-tag">Formação e mentoria · 2023</div>
+          <h3>Tech Divas</h3>
+        </div>
+        <div class="proj-body">
+          <p>Jornada de mentoria coletiva para empregabilidade de mulheres em tecnologia, reconhecida pela organização e pela AWS.</p>
+          <div class="proj-meta">Cliente: Prefeitura do Recife ↗</div>
+        </div>
+      </a>
+      <div class="proj-card reveal">
+        <div class="proj-top t2">
+          <div class="proj-tag">Sistema sob medida · 2024</div>
+          <h3>OCAS_BIO</h3>
+        </div>
+        <div class="proj-body">
+          <p>Gestão da produção industrial de biomassa, com registro de atividades produtivas, controle de estoque e relatórios gerenciais.</p>
+          <div class="proj-meta">Cliente: Instituto Avançado de Tecnologia</div>
+        </div>
+      </div>
+      <a class="proj-card reveal" href="https://www.instagram.com/p/DJKGdPsOFT1/" target="_blank" rel="noopener">
+        <div class="proj-top t6">
+          <div class="proj-tag">Metodologia licenciada · 2024</div>
+          <h3>G10 Favelas</h3>
+        </div>
+        <div class="proj-body">
+          <p>Aplicação da metodologia educacional no curso Cidadania Tecnológica, Programação e Inteligência Artificial, em parceria com a G10 Favelas e a FEBRABAM.</p>
+          <div class="proj-meta">Parceria: G10 Favelas e FEBRABAM ↗</div>
+        </div>
+      </a>
+      <a class="proj-card reveal" href="https://www.futurascientistas.com.br/" target="_blank" rel="noopener">
+        <div class="proj-top t1">
+          <div class="proj-tag">Plataforma nacional · 2025</div>
+          <h3>Futuras Cientistas</h3>
+        </div>
+        <div class="proj-body">
+          <p>Plataforma de gestão do programa que conecta alunas do ensino médio à pesquisa científica: inscrições, frequência, comunicação, certificados e análise de dados.</p>
+          <div class="proj-meta">Cliente: CETENE ↗</div>
+        </div>
+      </a>
+      <a class="proj-card reveal" href="https://organic.solucaoegestao.com.br/" target="_blank" rel="noopener">
+        <div class="proj-top t3">
+          <div class="proj-tag">MVP SaaS · 2026</div>
+          <h3>Organic Tech</h3>
+        </div>
+        <div class="proj-body">
+          <p>Plataforma de inteligência organizacional para consultores conduzirem diagnósticos, pesquisas de clima e avaliações de desempenho.</p>
+          <div class="proj-meta">Cliente: Solução e Gestão ↗</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACTO ================= -->
+<section id="impacto">
+  <div class="dots" style="top:60px; right:8%;"></div>
+  <div class="wrap">
+    <span class="eyebrow reveal">Impacto</span>
+    <h2 class="section-title reveal">Tecnologia que também transforma quem a constrói</h2>
+    <p class="section-lead reveal">Formação prática em projetos reais, diversidade nas equipes e inclusão produtiva, nosso impacto acontece durante a própria prestação do serviço.</p>
+
+    <div class="stat-grid reveal">
+      <div class="stat stat-with-photo">
+        <div class="stat-photo">
+          <img src="assets/impacto-formacao.jpg" alt="Turma de mulheres formadas pela Virada no Café, exibindo seus certificados de conclusão">
+        </div>
+        <div class="stat-num">80%</div>
+        <div class="stat-label">Empregabilidade após os projetos</div>
+      </div>
+      <div class="stat stat-with-img">
+        <div class="stat-img">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="44" cy="48" r="16" fill="var(--amber)"/>
+            <circle cx="78" cy="48" r="16" fill="var(--orange-2)"/>
+            <path d="M20 96 C20 76, 32 66, 44 66 C56 66, 68 76, 68 96 Z" fill="var(--amber)" opacity=".9"/>
+            <path d="M54 96 C54 76, 66 66, 78 66 C90 66, 102 76, 102 96 Z" fill="var(--orange-2)" opacity=".9"/>
+          </svg>
+        </div>
+        <div class="stat-num">+70%</div>
+        <div class="stat-label">Participação feminina nas squads</div>
+      </div>
+    </div>
+
+    <div class="impact-pillars reveal">
+      <div>
+        <h4>Inclusão produtiva</h4>
+        <p>Oportunidades para pessoas de comunidades periféricas acessarem o mercado de tecnologia.</p>
+      </div>
+      <div>
+        <h4>Formação na prática</h4>
+        <p>Aprendizado em projetos reais, com acompanhamento de especialistas e metodologias ágeis.</p>
+      </div>
+      <div>
+        <h4>Desenvolvimento de talentos</h4>
+        <p>Fortalecimento de competências técnicas e comportamentais para o futuro do trabalho.</p>
+      </div>
+      <div>
+        <h4>Impacto que multiplica</h4>
+        <p>Cada projeto entrega qualidade e transforma vidas e comunidades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECONHECIMENTOS ================= -->
+<section id="reconhecimentos">
+  <div class="wrap">
+    <span class="eyebrow reveal">Reconhecimentos</span>
+    <h2 class="section-title reveal">Uma trajetória construída em parceria</h2>
+    <p class="section-lead reveal">Convites, premiações e cobertura de imprensa ao longo da nossa evolução.</p>
+
+    <div class="rec-grid">
+      <div class="rec-card reveal">
+        <div class="rec-icon">🚀</div>
+        <h4>Programa Jump, Porto Digital</h4>
+        <p>Pré-incubação voltada ao fortalecimento de negócios inovadores.</p>
+      </div>
+      <a class="rec-card reveal" href="https://youtu.be/LmJebzM25qg" target="_blank" rel="noopener">
+        <div class="rec-icon">📺</div>
+        <h4>TV Globo Nordeste ↗</h4>
+        <p>Reportagem sobre a iniciativa Café &amp; Tech e a democratização do acesso à tecnologia.</p>
+      </a>
+      <a class="rec-card reveal" href="https://jc.uol.com.br/economia/2026/05/25/criadoras-negras-transformam-influencia-digital-em-negocio-em-pernambuco.html" target="_blank" rel="noopener">
+        <div class="rec-icon">📰</div>
+        <h4>JC PE ↗</h4>
+        <p>Matéria no JC on-line sobre criadoras negras e influência digital em negócio em Pernambuco.</p>
+      </a>
+      <div class="rec-card reveal">
+        <div class="rec-icon">🏅</div>
+        <h4>Prêmio Mulher Negra Marta Almeida</h4>
+        <p>Reconhecimento pelo fortalecimento da presença de mulheres negras na tecnologia.</p>
+      </div>
+    </div>
+
+    <div class="partners-row reveal">
+      <span class="p-label">Parcerias estratégicas</span>
+      <div class="partner-logos">
+        <span class="partner-chip">Porto Digital</span>
+        <span class="partner-chip">Sebrae</span>
+        <span class="partner-chip">Prefeitura do Recife</span>
+        <span class="partner-chip">Senac</span>
+        <span class="partner-chip">CIEE</span>
+        <span class="partner-chip">G10 Favelas</span>
+        <span class="partner-chip">CETENE</span>
+        <span class="partner-chip">IATI</span>
+        <span class="partner-chip">UNICEF</span>
+        <span class="partner-chip">Inventivos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section id="contato">
+  <div class="dots" style="bottom:40px; left:6%; opacity:.18;"></div>
+  <div class="wrap contact-grid">
+    <div class="contact-copy reveal">
+      <span class="eyebrow">Contato</span>
+      <h2 class="section-title">Vamos conversar sobre o seu projeto?</h2>
+      <p>Conte um pouco sobre o que você precisa e retornamos com uma proposta. Respondemos mais rápido pelo WhatsApp.</p>
+
+      <div class="contact-actions">
+        <a class="contact-card" href="https://wa.me/5581987740402?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20a%20Virada%20no%20Caf%C3%A9." target="_blank" rel="noopener">
+          <span class="c-ic">💬</span>
+          <span><span class="c-title">WhatsApp comercial</span><br><span class="c-sub">(81) 98774-0402 · resposta rápida</span></span>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/viradanocafe/" target="_blank" rel="noopener">
+          <span class="c-ic">📷</span>
+          <span><span class="c-title">Instagram</span><br><span class="c-sub">@viradanocafe</span></span>
+        </a>
+        <a class="contact-card" href="https://br.linkedin.com/company/virada-no-cafe" target="_blank" rel="noopener">
+          <span class="c-ic">🔗</span>
+          <span><span class="c-title">LinkedIn</span><br><span class="c-sub">Virada no Café</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <h3>Solicite uma proposta</h3>
+      <p>Preencha os campos abaixo, ao enviar, sua mensagem é encaminhada para o nosso WhatsApp.</p>
+      <form id="contactForm" onsubmit="return sendToWhatsApp(event)">
+        <div class="form-row">
+          <label for="f-nome">Nome</label>
+          <input type="text" id="f-nome" required>
+        </div>
+        <div class="form-row">
+          <label for="f-empresa">Empresa / organização</label>
+          <input type="text" id="f-empresa">
+        </div>
+        <div class="form-row">
+          <label for="f-servico">Serviço de interesse</label>
+          <select id="f-servico">
+            <option>Landing page</option>
+            <option>Site institucional / portfólio</option>
+            <option>Loja virtual (e-commerce)</option>
+            <option>Micro SaaS / MVP</option>
+            <option>Plataforma SaaS</option>
+            <option>Portal com gestão ADM</option>
+            <option>Software de gestão (ERP)</option>
+            <option>Aplicativo móvel</option>
+            <option>Ainda não sei / quero orientação</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="f-msg">Mensagem</label>
+          <textarea id="f-msg" rows="3" placeholder="Conte um pouco sobre o seu projeto..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Enviar pelo WhatsApp</button>
+        <div class="form-note">Nenhum dado é armazenado neste site, o envio abre uma conversa direta no WhatsApp.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">
+        <img src="assets/logo-virada-transparent.png" alt="Virada no Café">
+        <span>Virada no Café</span>
+      </div>
+      <p>Software House Social pernambucana. Desenvolvemos tecnologia com propósito: excelência técnica e impacto social em cada projeto.</p>
+    </div>
+    <div>
+      <h5>Navegação</h5>
+      <ul>
+        <li><a href="#quem-somos">Quem somos</a></li>
+        <li><a href="#solucoes">Soluções</a></li>
+        <li><a href="#processo">Como trabalhamos</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#impacto">Impacto</a></li>
+        <li><a href="#reconhecimentos">Reconhecimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="https://wa.me/5581987740402" target="_blank" rel="noopener">WhatsApp: (81) 98774-0402</a></li>
+        <li><a href="https://www.instagram.com/viradanocafe/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://br.linkedin.com/company/virada-no-cafe" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="year"></span> Virada no Café · CNPJ 43.313.628/0001-50 · Recife, PE</span>
+    <span>Software House Social</span>
+  </div>
+</footer>
+
+<a href="https://wa.me/5581987740402" target="_blank" rel="noopener" class="wa-float" aria-label="Falar no WhatsApp">💬</a>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', () => {
+    const open = panel.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    panel.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // reveal on scroll, progressive enhancement only; content is visible by default
+  if ('IntersectionObserver' in window) {
+    const revealEls = document.querySelectorAll('.reveal');
+    revealEls.forEach(el => el.classList.add('pending'));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('pending'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function sendToWhatsApp(ev){
+    ev.preventDefault();
+    const nome = document.getElementById('f-nome').value.trim();
+    const empresa = document.getElementById('f-empresa').value.trim();
+    const servico = document.getElementById('f-servico').value;
+    const msg = document.getElementById('f-msg').value.trim();
+
+    let text = `Olá! Meu nome é ${nome}.`;
+    if (empresa) text += ` Represento ${empresa}.`;
+    text += ` Tenho interesse em: ${servico}.`;
+    if (msg) text += ` Mensagem: ${msg}`;
+
+    window.open(`https://wa.me/5581987740402?text=${encodeURIComponent(text)}`, '_blank');
+    return false;
+  }
+</script>
+
+</body>
+</html>
